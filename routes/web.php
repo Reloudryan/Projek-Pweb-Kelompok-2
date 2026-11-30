@@ -32,7 +32,17 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('daily-quotas', DailyQuotaController::class)
         ->except(['show'])
         ->parameters(['daily-quotas' => 'daily_quota']);
-    // Anggota 2, 3, 4 menambahkan route admin mereka di sini
+    
+        // Modul Verifikasi Pembayaran (Rayhanuun)
+Route::get('payments', [App\Http\Controllers\Admin\PaymentController::class, 'index'])->name('payments.index');
+Route::get('payments/{booking}', [App\Http\Controllers\Admin\PaymentController::class, 'show'])->name('payments.show');
+Route::patch('payments/{booking}/verify', [App\Http\Controllers\Admin\PaymentController::class, 'verify'])->name('payments.verify');
+Route::patch('payments/{booking}/reject', [App\Http\Controllers\Admin\PaymentController::class, 'reject'])->name('payments.reject');
+
+// Modul Laporan (Rayhanuun)
+Route::get('reports/visitors', [App\Http\Controllers\Admin\ReportController::class, 'visitors'])->name('reports.visitors');
+Route::get('reports/revenue', [App\Http\Controllers\Admin\ReportController::class, 'revenue'])->name('reports.revenue');
+Route::get('reports/recap', [App\Http\Controllers\Admin\ReportController::class, 'recap'])->name('reports.recap');
 });
 
 Route::middleware(['auth', 'role:pengunjung'])->group(function () {
