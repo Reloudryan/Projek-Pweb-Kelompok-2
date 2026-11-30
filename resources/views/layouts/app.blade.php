@@ -9,7 +9,9 @@
 <body class="bg-light">
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('home') }}">SIMATA Wisata</a>
+            <a class="navbar-brand fw-bold" href="{{ auth()->check() && auth()->user()->role === 'admin' ? route('admin.dashboard') : route('home') }}">
+                SIMATA Wisata
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -18,10 +20,13 @@
                     @auth
                         @if(auth()->user()->role === 'admin')
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ route('admin.users.index') }}">Kelola Pengguna</a>
+                                <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active fw-semibold' : '' }}" href="{{ route('admin.dashboard') }}">Dashboard</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ route('admin.daily-quotas.index') }}">Kuota Harian</a>
+                                <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active fw-semibold' : '' }}" href="{{ route('admin.users.index') }}">Kelola Pengguna</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.daily-quotas.*') ? 'active fw-semibold' : '' }}" href="{{ route('admin.daily-quotas.index') }}">Kuota Harian</a>
                             </li>
                             {{-- Menu Admin lainnya (Destinasi, Kuota, Laporan) ditambahkan Anggota 2, 3, 4 di sini --}}
                         @else

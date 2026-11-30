@@ -19,11 +19,14 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register'])->name('register.post');
 });
 
-// Rute Logout
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
-// Grup Rute Khusus Admin
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', function () {
+        $totalUsers = \App\Models\User::count();
+        return view('admin.dashboard', compact('totalUsers'));
+    })->name('dashboard');
+
     Route::resource('users', UserController::class)->except(['show']);
     // Modul Kuota Harian (Ulfatun)
     Route::resource('daily-quotas', DailyQuotaController::class)
@@ -32,7 +35,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     // Anggota 2, 3, 4 menambahkan route admin mereka di sini
 });
 
-// Grup Rute Khusus Pengunjung
 Route::middleware(['auth', 'role:pengunjung'])->group(function () {
     // Modul Pemesanan Tiket (Ulfatun)
     // cek-kuota harus didaftarkan sebelum resource supaya tidak dianggap {booking}
