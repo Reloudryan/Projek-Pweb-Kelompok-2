@@ -23,7 +23,18 @@
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ route('admin.daily-quotas.index') }}">Kuota Harian</a>
                             </li>
-                            {{-- Menu Admin lainnya (Destinasi, Kuota, Laporan) ditambahkan Anggota 2, 3, 4 di sini --}}
+                            
+                            <li class="nav-item">
+    <a class="nav-link" href="{{ route('admin.payments.index') }}">Verifikasi Pembayaran</a>
+</li>
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Laporan</a>
+    <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="{{ route('admin.reports.visitors') }}">Jumlah Pengunjung</a></li>
+        <li><a class="dropdown-item" href="{{ route('admin.reports.revenue') }}">Pendapatan per Destinasi</a></li>
+        <li><a class="dropdown-item" href="{{ route('admin.reports.recap') }}">Rekap Tiket per Periode</a></li>
+    </ul>
+</li>
                         @else
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ route('home') }}">Destinasi Wisata</a>
