@@ -20,13 +20,11 @@ class PaketWisata extends Model
         'status',
     ];
 
-    // Dipakai di view: $paket->gambar_url
     public function getGambarUrlAttribute(): ?string
     {
         return $this->gambar ? Storage::url($this->gambar) : null;
     }
 
-    // Opsional: PaketWisata::aktif()->get()
     public function scopeAktif($query)
     {
         return $query->where('status', 'aktif');

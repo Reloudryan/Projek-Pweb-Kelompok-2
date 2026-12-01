@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\DailyQuotaController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\PaketWisataController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman Beranda Sementara (Nanti diisi katalog wisata oleh Anggota 2/3)
@@ -44,3 +45,9 @@ Route::middleware(['auth', 'role:pengunjung'])->group(function () {
     Route::patch('pesanan/{booking}/batal', [BookingController::class, 'cancel'])->name('bookings.cancel');
     Route::post('pesanan/{booking}/bukti-bayar', [BookingController::class, 'uploadBukti'])->name('bookings.bukti');
 });
+
+Route::get('/', function () {
+    return redirect()->route('paketwisata.index');
+});
+
+Route::resource('paketwisata', PaketWisataController::class);
