@@ -2,31 +2,21 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class PaketWisata extends Model
 {
-    protected $table = 'paket_wisatas';
+    use HasFactory;
+
+    protected $table = 'destinations';
 
     protected $fillable = [
-        'nama_paket',
-        'lokasi',
+        'nama_destinasi',
         'deskripsi',
-        'fasilitas',
-        'harga',
-        'durasi_hari',
-        'kuota',
+        'lokasi',
+        'harga_tiket',
+        'kuota_default',
         'gambar',
-        'status',
     ];
-
-    public function getGambarUrlAttribute(): ?string
-    {
-        return $this->gambar ? Storage::url($this->gambar) : null;
-    }
-
-    public function scopeAktif($query)
-    {
-        return $query->where('status', 'aktif');
-    }
 }
